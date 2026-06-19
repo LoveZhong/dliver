@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    # 注释掉 H2 配置
+    # url: jdbc:h2:file:./data/express_db;MODE=MySQL;AUTO_SERVER=TRUE
+    # username: sa
+    # password:
+    # driver-class-name: org.h2.Driver
+
+    # 启用 MySQL 配置
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:express_db}?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:your_mysql_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  h2:
+    console:
+      enabled: false
+
+  sql:
+    init:
+      mode: never

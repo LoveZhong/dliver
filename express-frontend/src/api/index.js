@@ -1,0 +1,80 @@
+import request from './request'
+
+export const login = (data) => request.post('/login', data)
+export const register = (data) => request.post('/register', data)
+export const getUserInfo = () => request.get('/user/info')
+
+export const getEmployeePage = (params) => request.get('/employee/page', { params })
+export const createEmployee = (data) => request.post('/employee', data)
+export const updateEmployee = (data) => request.put('/employee', data)
+export const toggleEmployeeStatus = (id) => request.put(`/employee/toggle/${id}`)
+export const deleteEmployee = (id) => request.delete(`/employee/${id}`)
+export const getEmployeeProfile = () => request.get('/employee/profile')
+export const updateEmployeeProfile = (data) => request.put('/employee/profile', data)
+export const changeEmployeePassword = (data) => request.put('/employee/change-password', data)
+
+export const expressInbound = (data) => request.post('/express/inbound', data)
+export const expressInboundCheck = (data) => request.post('/express/inbound-check', data)
+export const batchImport = (formData) => request.post('/express/batch-import', formData, { headers: { 'Content-Type': 'multipart/form-data' } })
+export const expressPickup = (identifier) => request.post('/express/pickup', null, { params: { identifier } })
+export const expressSelfPickup = (identifier) => request.post('/express/self-pickup', null, { params: { identifier } })
+export const expressBatchSelfPickup = (ids) => request.post('/express/batch-self-pickup', ids)
+export const expressLookup = (identifier) => request.get('/express/lookup', { params: { identifier } })
+export const expressPendingByPhone = (phone) => request.get('/express/pending-by-phone', { params: { phone } })
+export const expressBatchPickup = (ids) => request.post('/express/batch-pickup', ids)
+export const expressMyPending = () => request.get('/express/my-pending')
+export const expressMyHistory = () => request.get('/express/my-history')
+export const expressAbnormal = (id, reason) => request.post(`/express/abnormal/${id}`, null, { params: { reason } })
+export const expressReturn = (id, reason) => request.post(`/express/return/${id}`, null, { params: { reason } })
+export const queryExpress = (data) => request.post('/express/query', data)
+export const getExpressById = (id) => request.get(`/express/${id}`)
+export const updateExpress = (id, data) => request.put(`/express/${id}`, data)
+export const deleteExpress = (id) => request.delete(`/express/${id}`)
+export const getExpressLogs = (id) => request.get(`/express/${id}/logs`)
+export const exportExpress = (data) => request.post('/express/export', data, { responseType: 'blob' })
+
+export const getCompanyList = () => request.get('/company/list')
+export const getAllCompanies = () => request.get('/company')
+export const createCompany = (data) => request.post('/company', data)
+export const updateCompany = (data) => request.put('/company', data)
+export const deleteCompany = (id) => request.delete(`/company/${id}`)
+
+export const getShelfList = () => request.get('/shelf/list')
+export const getAllShelves = () => request.get('/shelf')
+export const createShelf = (data) => request.post('/shelf', data)
+export const updateShelf = (data) => request.put('/shelf', data)
+export const deleteShelf = (id) => request.delete(`/shelf/${id}`)
+
+export const getDashboard = () => request.get('/statistics/dashboard')
+export const getCompanyPie = () => request.get('/statistics/company-pie')
+export const getEmployeeWorkload = () => request.get('/statistics/employee-workload')
+export const getOperationLogs = (limit) => request.get('/statistics/operation-logs', { params: { limit } })
+export const getTrendData = (days) => request.get('/statistics/trend', { params: { days: days || 7 } })
+export const exportStatisticsReport = () => request.post('/statistics/export-report', null, { responseType: 'blob' })
+
+export const getLogPage = (params) => request.get('/log/page', { params })
+
+export const getAllConfigs = () => request.get('/config')
+export const getConfigValue = (key) => request.get(`/config/${key}`)
+export const setConfig = (data) => request.post('/config', data)
+
+// 系统运维
+export const backupDatabase = () => request.post('/system/backup')
+export const integrityCheck = () => request.get('/system/integrity-check')
+export const getBackupList = () => request.get('/system/backups')
+
+// 取件人管理
+export const getRecipientPage = (params) => request.get('/recipient/page', { params })
+export const createRecipient = (data) => request.post('/recipient', data)
+export const updateRecipient = (data) => request.put('/recipient', data)
+export const toggleRecipientStatus = (id) => request.put(`/recipient/toggle/${id}`)
+export const deleteRecipient = (id) => request.delete(`/recipient/${id}`)
+export const getRecipientProfile = () => request.get('/recipient/profile')
+export const updateRecipientProfile = (data) => request.put('/recipient/profile', data)
+export const changeRecipientPassword = (data) => request.put('/recipient/change-password', data)
+
+// 密码重置（用户申请 + 管理员审批）
+export const requestPasswordReset = (data) => request.post('/password-reset/request', data)
+export const getResetRequests = (params, options = {}) => request.get('/password-reset/requests', { params, ...options })
+export const approveReset = (id) => request.put(`/password-reset/approve/${id}`)
+export const rejectReset = (id) => request.put(`/password-reset/reject/${id}`)

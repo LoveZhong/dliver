@@ -1,0 +1,49 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Java
+express-backend/target/
+*.class
+*.jar
+*.war
+*.log
+
+# Node
+express-frontend/node_modules/
+express-frontend/dist/
+npm-debug.log*
+
+# H2 data (local test data)
+data/
+*.mv.db
+*.trace.db
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+express-backend/src/main/resources/application.yml
+express-backend/src/main/resources/application-mysql.yml
+config.env
+.env
+*.local
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# Backup files
+backup/
+*.sql
+*.bak
+
+# Local startup scripts (contain hardcoded credentials)
+*.bat
+一键启动.bat
+setup.bat
+初始化数据库.bat
